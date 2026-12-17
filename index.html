@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Magic 3D · Objetos impresos en 3D</title>
+  <meta name="description" content="Tienda de productos impresos en 3D hechos en Chile. Decoración, figuras, accesorios y personalizados.">
+  <link rel="icon" type="image/png" href="img/logo/perfil.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header class="encabezado">
+    <a href="#inicio" class="encabezado__logo" aria-label="Magic 3D, inicio">
+      <img src="img/logo/Magic-blanco.svg" alt="Magic">
+    </a>
+    <nav class="encabezado__nav">
+      <a href="#tienda">Tienda</a>
+      <a href="#como-comprar">Cómo comprar</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+    <button class="btn-carrito" id="abrirCarrito" aria-label="Abrir carrito">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4l.5 2H21l-2.4 8.4a2 2 0 0 1-1.9 1.6H8.1a2 2 0 0 1-1.9-1.5L3.6 4H1V2h4a1 1 0 0 1 1 .8L6.2 4Z"/></svg>
+      <span>Carrito</span>
+      <span class="btn-carrito__contador" id="contadorCarrito">0</span>
+    </button>
+  </header>
+
+  <!-- ===== PORTADA ===== -->
+  <section class="portada" id="inicio">
+    <div class="portada__burbujas" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="portada__contenido">
+      <p class="etiqueta">Hecho en Chile · Impreso en 3D</p>
+      <img class="portada__logo" src="img/logo/Magic-blanco.svg" alt="Magic">
+      <h1>Objetos que parecen <span>magia</span></h1>
+      <p class="portada__texto">Decoración, figuras y regalos personalizados, diseñados e impresos capa por capa.</p>
+      <div class="portada__botones">
+        <a href="#tienda" class="btn btn--blanco">Ver productos</a>
+        <a href="#como-comprar" class="btn btn--borde">¿Cómo comprar?</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIENDA ===== -->
+  <section class="tienda" id="tienda">
+    <div class="contenedor">
+      <div class="seccion-titulo">
+        <h2>Tienda</h2>
+        <p>Elige tus favoritos y agrégalos al carrito.</p>
+      </div>
+      <div class="filtros" id="filtros" role="tablist" aria-label="Categorías"></div>
+      <div class="grilla" id="grillaProductos"></div>
+    </div>
+  </section>
+
+  <!-- ===== CÓMO COMPRAR ===== -->
+  <section class="pasos" id="como-comprar">
+    <div class="contenedor">
+      <div class="seccion-titulo seccion-titulo--claro">
+        <h2>Cómo comprar</h2>
+        <p>Simple, sin registrarte y sin tarjetas.</p>
+      </div>
+      <ol class="pasos__lista">
+        <li><span class="pasos__num">1</span><h3>Agrega al carrito</h3><p>Elige tus productos y la cantidad que quieras.</p></li>
+        <li><span class="pasos__num">2</span><h3>Envía tu pedido</h3><p>Completa tus datos y recibe los datos para transferir.</p></li>
+        <li><span class="pasos__num">3</span><h3>Transfiere</h3><p>Haz la transferencia y envíanos el comprobante.</p></li>
+        <li><span class="pasos__num">4</span><h3>Confirmamos</h3><p>Te confirmamos el pago y coordinamos la entrega.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== NOSOTROS ===== -->
+  <section class="nosotros" id="nosotros">
+    <div class="contenedor nosotros__grid">
+      <img src="img/logo/perfil.png" alt="Logo Magic" class="nosotros__img">
+      <div>
+        <h2>Sobre Magic</h2>
+        <p>Somos un pequeño taller de impresión 3D. Cada pieza se diseña, se imprime y se revisa a mano antes de llegar a tus manos.</p>
+        <p>¿Tienes una idea propia? Escríbenos y la hacemos realidad.</p>
+        <a class="btn btn--azul" id="botonContacto" href="#" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PIE ===== -->
+  <footer class="pie">
+    <img src="img/logo/Magic-blanco.svg" alt="Magic" class="pie__logo">
+    <p id="pieContacto"></p>
+    <p class="pie__copy">© <span id="anio"></span> Magic 3D · magic3d.cl</p>
+  </footer>
+
+  <!-- ===== CARRITO (panel lateral) ===== -->
+  <div class="fondo-oscuro" id="fondoOscuro" hidden></div>
+  <aside class="carrito" id="carrito" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="carrito__cabecera">
+      <h2>Tu carrito</h2>
+      <button class="btn-cerrar" id="cerrarCarrito" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="carrito__items" id="carritoItems"></div>
+    <div class="carrito__pie">
+      <div class="carrito__total"><span>Total</span><strong id="carritoTotal">$0</strong></div>
+      <button class="btn btn--azul btn--ancho" id="irAPagar">Finalizar compra</button>
+      <p class="carrito__nota">El envío se coordina después de confirmar tu pedido.</p>
+    </div>
+  </aside>
+
+  <!-- ===== VENTANA: DETALLE DE PRODUCTO ===== -->
+  <dialog class="modal" id="modalProducto">
+    <button class="btn-cerrar modal__cerrar" data-cerrar aria-label="Cerrar">×</button>
+    <div id="detalleProducto"></div>
+  </dialog>
+
+  <!-- ===== VENTANA: FINALIZAR COMPRA ===== -->
+  <dialog class="modal modal--checkout" id="modalCheckout">
+    <button class="btn-cerrar modal__cerrar" data-cerrar aria-label="Cerrar">×</button>
+
+    <form id="formCheckout" class="checkout" novalidate>
+      <h2>Finalizar compra</h2>
+      <div class="checkout__resumen" id="resumenCheckout"></div>
+
+      <label>Nombre y apellido
+        <input name="nombre" required autocomplete="name">
+      </label>
+      <div class="checkout__fila">
+        <label>Correo
+          <input name="correo" type="email" required autocomplete="email">
+        </label>
+        <label>Teléfono / WhatsApp
+          <input name="telefono" type="tel" required autocomplete="tel" placeholder="+56 9 ...">
+        </label>
+      </div>
+      <fieldset>
+        <legend>Entrega</legend>
+        <label class="opcion"><input type="radio" name="entrega" value="retiro" checked> <span id="textoRetiro"></span></label>
+        <label class="opcion"><input type="radio" name="entrega" value="envio"> <span id="textoEnvio"></span></label>
+      </fieldset>
+      <label id="campoDireccion" hidden>Dirección y comuna
+        <input name="direccion" autocomplete="street-address">
+      </label>
+      <label>Comentarios (colores, nombre para personalizar, etc.)
+        <textarea name="notas" rows="2"></textarea>
+      </label>
+      <p class="checkout__error" id="errorCheckout" hidden>Por favor completa los campos obligatorios.</p>
+      <button class="btn btn--azul btn--ancho" type="submit">Confirmar pedido</button>
+    </form>
+
+    <div class="confirmacion" id="confirmacion" hidden>
+      <div class="confirmacion__icono">✓</div>
+      <h2>¡Pedido recibido!</h2>
+      <p>Tu número de pedido es <strong id="numeroPedido"></strong></p>
+      <div class="datos-banco">
+        <h3>Datos para transferir <strong id="totalTransferir"></strong></h3>
+        <dl id="datosBanco"></dl>
+        <button class="btn btn--borde-azul btn--chico" id="copiarDatos" type="button">Copiar datos</button>
+      </div>
+      <p class="confirmacion__pasos">Para finalizar, <strong>envíanos tu pedido</strong> y luego el comprobante de transferencia. Te confirmaremos el pago y coordinaremos la entrega.</p>
+      <a class="btn btn--whatsapp btn--ancho" id="enviarWhatsapp" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+      <a class="btn btn--borde-azul btn--ancho" id="enviarCorreo" href="#">Enviar pedido por correo</a>
+    </div>
+  </dialog>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/tienda.js"></script>
+</body>
+</html>
